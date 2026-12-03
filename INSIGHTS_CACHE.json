@@ -106,5 +106,45 @@
   "xoreaxeaxeax/skitter-creek-bath-salts": {
     "summary": "通过 DRAM 加扰攻击解锁 CPU 深层安全层——PSP、系统管理模式、微代码等底层硬件。",
     "details": "这是一个极深度的底层硬件安全研究项目。它通过操控 DRAM 控制器，篡改物理内存地址翻译，打乱平台内存，从而暴露那些连内核都看不见的受保护区（carveout），破解建立在地址翻译之上的安全原语。\n\n它解决（或者说攻击）的是「CPU 底层安全机制」。通过重新布线物理 DRAM 地址，可以解锁 Platform Security Processor（PSP）、System Management Mode（SMM）、C6 DRAM 状态、CPU 微代码等「规格书没写的」深层功能。\n\n在 AMD Family 16h CPU 上开发测试（最后一代文档化 DRAM 控制器翻译寄存器的架构）。这是极其专业的安全研究工具，仅供研究使用，直接涉及 CPU 硬件底层，操作风险极高。"
+  },
+  "wrong-nebula/forma": {
+    "summary": "给 AI Agent 用的纯 Rust 无头 3D 建模引擎，替掉 953MB 的 Blender",
+    "details": "做什么：用 Rust 重写「无头 Blender」里 AI 真正需要的那一部分——3D 网格建模、布尔运算、棚拍渲染。产物是一个 1.7MB 的原生二进制（WASM 版 0.8MB），对外提供 CLI、WASM 和 MCP 服务器三种形态。\n\n解决什么问题：让 AI Agent 做 3D 建模，过去得装 953MB 的桌面 Blender，再用 bpy 脚本驱动。冷启动 1.3 秒、显存吃掉两百多 MB、生成的顶点索引脆弱得像纸糊——模型改一个数就全线崩塌。Forma 把这套东西压到 17 毫秒启动、6-14MB 内存，并且用语义选择器（top_rim、vertical、outer_rim）代替整数顶点下标，模型自己就能看懂「这条边」是哪条边。\n\n亮点：1）声明式 Forma-Pipe 语言，box | bevel | shell | cut 这样串起来写，像管道不像代码；2）默认严格的水密流形布尔运算，切不干净就直接报错，不给你留一堆破面；3）内置零 GPU 的棚拍渲染器，省掉一整个渲染农场；4）MCP 工具 schema 只有 723 tokens，AI 塞进上下文不心疼。官方基准：12 个模型的任务通过率从 79.1% 提到 95.5%-100%，token 消耗降到 1/3.49，最高省 15.5 倍。"
+  },
+  "Nwflower/Reims-Go": {
+    "summary": "Windows 上一键跑带 GPU 加速的 macOS 虚拟机",
+    "details": "做什么：reims-vgpu 的 Windows 桌面客户端（Go + Wails 写的）。装运行时、下 macOS、建虚拟机、日常使用，全在一个窗口里完成。\n\n解决什么问题：在 Windows 上跑 macOS 虚拟机，传统路线是 QEMU + 一堆手写配置 + 没有图形加速，装完还得跟 OpenCore 的 config.plist 搏斗半天。Reims-Go 把这一整套收进一个安装包：镜像直接从 Apple 服务器拉，Recovery 里点一下就开始装，全程不用敲命令。\n\n亮点：1）GPU 加速——guest 里的 Metal 调用经 metal2vulkan 转成 Vulkan，直接跑在 Windows 的独立显卡上，这是它能「能用」而不是「能开机」的关键；2）免打字安装，安装器来自 Apple 官方源；3）自带引擎页做运行时管理。目前偏早期，主要在 NVIDIA RTX 和 macOS Tahoe 26 上验证过，其他配置得自己试。"
+  },
+  "mxhm11cr/WSM": {
+    "summary": "Windows Subsystem for macOS——像 WSL 一样跑 Mac 应用",
+    "details": "做什么：把 macOS 应用搬到 Windows 桌面。后台常驻一个虚拟化的 macOS 运行时，支持的 App 各自开独立窗口，和 Windows 程序并排摆在任务栏上。\n\n解决什么问题：想在 Windows 上用某个只有 macOS 版的软件，过去的办法是开一台全屏虚拟机，切来切去像在二台电脑之间往返。WSM 抄的是 WSL 的作业：你不用管虚拟机在哪，双击图标就出来一个窗口。\n\n亮点：1）应用级集成——独立窗口、独立任务栏图标、开始菜单和桌面快捷方式，剪贴板共享，Windows 磁盘直接可访问；2）App 库 + 直接打开 .dmg / .pkg / .app；3）虚拟 GPU 把 Metal 能力透给 guest；4）空闲时运行时自动暂停，不白烧内存。代价是硬件门槛不低：x64 + 硬件虚拟化 + 至少 6GB 内存 + 支持 Vulkan 的显卡，冷启动到可用约 47-49 秒。官方也老实承认兼容性参差，部分功能还在补。"
+  },
+  "lobomfz/VIctory-xmem": {
+    "summary": "在 Linux + AMD 显卡上跑 VIctory，用改装 RADV 直映显存",
+    "details": "做什么：让 VIctory 这个项目在 Linux + AMD 显卡上跑起来的工具链。核心是一份打过补丁的 RADV 驱动，把游戏的内存直接映射进 GPU 可见地址空间——就像游戏主机那样统一内存，不必每帧来回拷贝。\n\n解决什么问题：主机游戏的资源布局是为「CPU 和 GPU 共用一块内存」设计的，搬到 PC 上（尤其经过 Wine/Proton 转译）就变成大量的缓冲区搬运和同步等待，卡顿、掉帧、显存爆掉全从这里来。xmem 干脆把这层隔阂拆了。\n\n亮点：1）setup.sh 一把梭：自动拉取并编译 Mesa、vkd3d-proton、打过补丁的 Wine server、Windows SDK 和本体；2）首次 play 会预编译全部管线（几分钟、约 6GiB 缓存），之后启动即丝滑，中断可续；3）GTT 不足 10240MiB 会告警，还会用 systemd-inhibit 防止跑着跑着机器休眠；4）可选 FSR 4。注意：只有源码，不含游戏本体，且明确只支持合法持有的副本。"
+  },
+  "Wangdev0/ebti": {
+    "summary": "开源市场事件引擎：把链上交易、券商文件统一成一句可验证的话",
+    "details": "做什么：读 Solana 交易、Robinhood Chain 铸造记录、券商导出的 CSV，输出成同一种格式的记录——谁、做了什么、什么资产、什么时间——同时附一条可以重算的证明。\n\n解决什么问题：同一个「买了 250 USDC」的事实，在 Solana 浏览器里是一个交易签名，在券商对账单里是一行 CSV，在另一条链上又是一段事件日志。想合起来分析，先得写三套解析器，再指望它们不打架。ebti 把它们压成一句话：`2026-11-30 00:00 UTC — 7EqQ…F6nL on Solana swapped 2 SOL for 250 USDC.`\n\n亮点：1）每条记录带哈希证明，改一个字就对不上——审计和对账场景里这是硬需求；2）CLI 分工清楚：build 建库、show 讲人话、report 出汇总、verify 校验、query 取原始数据；3）TypeScript/Node 22，零外部依赖的重活，npm run demo 三分钟跑完一整条链路。"
+  },
+  "paipiange/uncensored-nsfw-ai-zh": {
+    "summary": "18+ NSFW AI 工具中文导航，54 款工具 + 8 款模型教程",
+    "details": "做什么：一份面向成年创作者的无审查 AI 图像/视频工具目录。收录 54 款工具（32 款可本地离线跑、36 款免费、26 款支持视频），外加 8 款主流开源模型的显存门槛、采样器/CFG 参数和可一键复制的 prompt 教程。\n\n解决什么问题：这类工具的信息散在 Discord、Reddit 和各种随时消失的聚合站里，中文用户还得先过一遍语言关。这个项目做的是索引和筛选：哪些能离线、要多少显存、配哪个前端（ComfyUI / Forge Neo）、支持哪个底模（SDXL / Pony / Illustrious / Chroma / Wan 2.2）。\n\n亮点：1）纯静态零依赖，60 个媒体文件全量离线镜像只有 2.29MB，Fork 完 30 秒就能挂到 GitHub/Cloudflare Pages；2）八语实时切换，含阿拉伯语完整 RTL 布局，本土语言和英文原名混合检索；3）明确划了红线——不收未成年人、不收真实人物换脸/脱衣、不收盗版。这一条在同类站点里算少见。"
+  },
+  "EchoStretch/kstuff-ng": {
+    "summary": "PS5 内核层载荷，让 1.00-13.60 固件装 fPKG、跑自制程序",
+    "details": "做什么：一个跑在 PS5 内核态的自制载荷（kstuff 的下一代分支，基于 sleirsgoevy 的 bd-jb 工作）。装上之后，主机可以安装 fPKG 格式的包、启动 SELF 可执行文件，也就是所谓 HEN 那一套能力。\n\n解决什么问题：PS5 固件越升越紧，签名校验和加密层层加码，自制软件和备份游戏的运行几乎全被掐死。kstuff-ng 覆盖 1.00 到 13.60 这一长串固件版本，把这条路重新打通，而且不需要硬件改装。\n\n亮点：1）版本覆盖面极广，从首发固件一直到 13.60；2）1.01 到 1.02 的更新全在硬骨头上下功夫——fPKG 安装可靠性（MDSR 稳定化、GET_BACKTRACE 响应处理）、12.xx 上重复安装失败、PFS AES-XTS 读取与 HMAC 优化、SELF 加载时的重复内存映射；3）1.02 补上 Devkit/Testkit 支持；4）仓库已接入自动发布构建和 CodeQL 检查，产物是 kstuff.elf 加 sha256 校验。"
+  },
+  "antfu/img-auto-parallax": {
+    "summary": "一个 <img> 标签换掉就有的景深视差效果，端上算深度图",
+    "details": "做什么：一个 WebComponent，把普通 <img> 换成 <img-auto-parallax>，图片就带上景深和视差——鼠标移动、滚动、陀螺仪倾斜，画面跟着产生纵深位移。\n\n解决什么问题：照片做成「会动的」通常要三步：手工抠图层、画深度图、写一堆 transform 代码。这个组件把深度估计放在设备端跑（WebGPU，底层是 Vercel 的 vgpu），照片本身不用预处理，不经过任何服务器。\n\n亮点：1）API 成本极低，一个自定义标签替代 img，import 一行就注册；2）降级路径完整——没有 WebGPU 的设备可以用 src-depth 预编译深度图走 WebGL，纯 http 环境下退化成普通 img，绝不白屏；3）iOS Safari 的陀螺仪权限处理得细致，点击图片自动请求授权，没拿到倾角数据前先按滚动位置替代，并尊重 reduced-motion 偏好；4）MIT 许可，内置模型 Apache-2.0。"
+  },
+  "wespreadjam/openaeo": {
+    "summary": "AEO 审计技能：让 AI 助手推荐你的产品，而不是推荐对手",
+    "details": "做什么：一个给编码 Agent 跑的 AEO（Answer Engine Optimization）审计技能，外加一套方法论知识库。目标很具体：买家去问 ChatGPT、Claude、Gemini、Perplexity、Copilot 和 Google AI「该用什么工具」时，被推荐的是你。\n\n解决什么问题：SEO 那套排名逻辑在对话式 AI 面前失灵了。没有关键词排名可看，你甚至不知道自己有没有被提到、被谁替代、AI 说的价格是不是错的。openaeo 把这层黑箱拆成可审计的步骤：造 20-30 个真实买家问题 → 在各家 AI 里跑一遍 → 区分「被提及」「被引用」「被推荐」三种情况 → 算 share of voice → 对照官网核查 AI 说的事实错误 → 追到错误来源页面。\n\n亮点：1）全免费、无 API key、无 dashboard，只用免费工具和手工核查；2）输出是一张按优先级排序的修复清单，每条修复都挂着证据，还能顺手把买家问题页、对比页、更正邮件、外联邮件草稿写出来，甚至在你点头后直接在分支上改站点代码；3）连技术管道都查：各 AI 爬虫的 robots.txt、CDN 是否照拦不误、价格是不是以文本形式存在、schema/canonical/noindex、llms.txt 和 sitemap；4）带测量闭环——GA4 或 PostHog 里的 AI 引荐流量追踪，外加同一批问题的重跑对比。"
+  },
+  "Futureppo/fuck_baidunetdisk": {
+    "summary": "百度网盘不限速下载工具，自动续加速券",
+    "details": "做什么：一个 Go 写的百度网盘客户端加速工具。原理是在本地起一个代理，拦截客户端请求并改写，让加速券可以无限续——一张券大约 5 分钟后开始限速，它就自动换下一张，把每次会话压在 300 秒以内。\n\n解决什么问题：非会员下载被限速到几十 KB/s，一个几 G 的文件能下一晚上。官方的加速券又短命，手动续费像在给下载任务当保姆。这工具把续券这件事自动化了。\n\n亮点：1）三平台覆盖——Windows 走客户端代理（当前用户权限即可），macOS/Linux 走 /etc/hosts + 本地 80/443 端口（要 sudo）；2）启动强制阅读免责声明，得输入「同意」或 y 才继续，还提供 -uninstall 完整回滚运行时配置和证书信任。风险也得说清：它会装本地 CA 证书做 HTTPS 中间人、改 hosts、监听本地端口、杀掉并重启网盘进程——这既是它能工作的原因，也是可能泄露账号信息的原因，且大概率违反百度网盘用户协议，有封号风险。"
   }
 }
