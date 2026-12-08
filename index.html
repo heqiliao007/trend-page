@@ -95,7 +95,7 @@
 
 <div class="header">
   <h1>GitHub Trending <span>实时解读</span></h1>
-  <p class="sub" id="dateLabel">2026-12-07</p>
+  <p class="sub" id="dateLabel">2026-12-08</p>
   <div class="header-meta">
     <span id="countLabel">10 个项目</span>
     <span>由 AI 逐仓库深度解读 · 自动定期更新</span>
@@ -113,14 +113,6 @@
 // 预置解读数据（由 update_trending.py 根据缓存生成）
 // ============================================================
 const INSIGHTS = {
-  "wrong-nebula/forma": {
-    summary: `给 AI Agent 用的纯 Rust 无头 3D 建模引擎，替掉 953MB 的 Blender`,
-    details: `做什么：用 Rust 重写「无头 Blender」里 AI 真正需要的那一部分——3D 网格建模、布尔运算、棚拍渲染。产物是一个 1.7MB 的原生二进制（WASM 版 0.8MB），对外提供 CLI、WASM 和 MCP 服务器三种形态。
-
-解决什么问题：让 AI Agent 做 3D 建模，过去得装 953MB 的桌面 Blender，再用 bpy 脚本驱动。冷启动 1.3 秒、显存吃掉两百多 MB、生成的顶点索引脆弱得像纸糊——模型改一个数就全线崩塌。Forma 把这套东西压到 17 毫秒启动、6-14MB 内存，并且用语义选择器（top_rim、vertical、outer_rim）代替整数顶点下标，模型自己就能看懂「这条边」是哪条边。
-
-亮点：1）声明式 Forma-Pipe 语言，box | bevel | shell | cut 这样串起来写，像管道不像代码；2）默认严格的水密流形布尔运算，切不干净就直接报错，不给你留一堆破面；3）内置零 GPU 的棚拍渲染器，省掉一整个渲染农场；4）MCP 工具 schema 只有 723 tokens，AI 塞进上下文不心疼。官方基准：12 个模型的任务通过率从 79.1% 提到 95.5%-100%，token 消耗降到 1/3.49，最高省 15.5 倍。`
-  },
   "mxhm11cr/WSM": {
     summary: `Windows Subsystem for macOS——像 WSL 一样跑 Mac 应用`,
     details: `做什么：把 macOS 应用搬到 Windows 桌面。后台常驻一个虚拟化的 macOS 运行时，支持的 App 各自开独立窗口，和 Windows 程序并排摆在任务栏上。
@@ -128,21 +120,13 @@ const INSIGHTS = {
 解决什么问题：想在 Windows 上用某个只有 macOS 版的软件，过去的办法是开一台全屏虚拟机，切来切去像在二台电脑之间往返。WSM 抄的是 WSL 的作业：你不用管虚拟机在哪，双击图标就出来一个窗口。
 
 亮点：1）应用级集成——独立窗口、独立任务栏图标、开始菜单和桌面快捷方式，剪贴板共享，Windows 磁盘直接可访问；2）App 库 + 直接打开 .dmg / .pkg / .app；3）虚拟 GPU 把 Metal 能力透给 guest；4）空闲时运行时自动暂停，不白烧内存。代价是硬件门槛不低：x64 + 硬件虚拟化 + 至少 6GB 内存 + 支持 Vulkan 的显卡，冷启动到可用约 47-49 秒。官方也老实承认兼容性参差，部分功能还在补。`
-  },
-  "paipiange/uncensored-nsfw-ai-zh": {
-    summary: `18+ NSFW AI 工具中文导航，54 款工具 + 8 款模型教程`,
-    details: `做什么：一份面向成年创作者的无审查 AI 图像/视频工具目录。收录 54 款工具（32 款可本地离线跑、36 款免费、26 款支持视频），外加 8 款主流开源模型的显存门槛、采样器/CFG 参数和可一键复制的 prompt 教程。
-
-解决什么问题：这类工具的信息散在 Discord、Reddit 和各种随时消失的聚合站里，中文用户还得先过一遍语言关。这个项目做的是索引和筛选：哪些能离线、要多少显存、配哪个前端（ComfyUI / Forge Neo）、支持哪个底模（SDXL / Pony / Illustrious / Chroma / Wan 2.2）。
-
-亮点：1）纯静态零依赖，60 个媒体文件全量离线镜像只有 2.29MB，Fork 完 30 秒就能挂到 GitHub/Cloudflare Pages；2）八语实时切换，含阿拉伯语完整 RTL 布局，本土语言和英文原名混合检索；3）明确划了红线——不收未成年人、不收真实人物换脸/脱衣、不收盗版。这一条在同类站点里算少见。`
   }
 };
 
 // ============================================================
 // 仓库数据
 // ============================================================
-const REPOS = [{"name": "wrong-nebula/forma", "stars": "11,112", "forks": "894", "lang": "Rust", "rank": "01", "topics": ["3d", "3mf", "ai-agents", "cad", "gltf"], "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server", "url": "https://github.com/wrong-nebula/forma", "pushed": "2026-12-06T19:17:18Z", "interpreted": true}, {"name": "gamingwithhomie/larp", "stars": "5,451", "forks": "981", "lang": "HLSL", "rank": "02", "topics": [], "desc": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.", "url": "https://github.com/gamingwithhomie/larp", "pushed": "2026-12-06T22:00:21Z", "interpreted": false}, {"name": "mxhm11cr/WSM", "stars": "4,382", "forks": "279", "lang": "C++", "rank": "03", "topics": [], "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.", "url": "https://github.com/mxhm11cr/WSM", "pushed": "2026-12-06T18:15:46Z", "interpreted": true}, {"name": "openai/mcpfs", "stars": "2,504", "forks": "135", "lang": "Rust", "rank": "04", "topics": [], "desc": "MCP Filesystem Tools", "url": "https://github.com/openai/mcpfs", "pushed": "2026-12-01T22:52:24Z", "interpreted": false}, {"name": "luka0x12/Lyra", "stars": "1,710", "forks": "192", "lang": "Python", "rank": "05", "topics": [], "desc": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.", "url": "https://github.com/luka0x12/Lyra", "pushed": "2026-12-03T20:44:32Z", "interpreted": false}, {"name": "okimesem1983/blender-ai-mcp-addon", "stars": "1,577", "forks": "4", "lang": "通用", "rank": "06", "topics": ["ai-agents", "ai-assistant", "blender", "blender-addon", "blender-ai"], "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI addon, copilot for 3D, bpy Python scripting, MCP integration.", "url": "https://github.com/okimesem1983/blender-ai-mcp-addon", "pushed": "2026-12-04T15:19:32Z", "interpreted": false}, {"name": "paipiange/uncensored-nsfw-ai-zh", "stars": "1,289", "forks": "264", "lang": "HTML", "rank": "07", "topics": [], "desc": "无审查 NSFW AI 图像与视频工具导航（简体中文汉化版，含 54 款工具与 8 款精选模型教程，18+）", "url": "https://github.com/paipiange/uncensored-nsfw-ai-zh", "pushed": "2026-12-06T03:55:19Z", "interpreted": true}, {"name": "seeARMS/keystone", "stars": "1,184", "forks": "135", "lang": "Python", "rank": "08", "topics": ["ai-key", "computer-vision", "home-assistant", "homelab", "local-ai"], "desc": "A free, open-source virtual AI Key and AI Port for UniFi Protect: plain-English search, event descriptions and third-party camera detections with local models.", "url": "https://github.com/seeARMS/keystone", "pushed": "2026-12-06T21:18:46Z", "interpreted": false}, {"name": "MiniMax-AI/MiniMax-M4", "stars": "1,102", "forks": "48", "lang": "通用", "rank": "09", "topics": [], "desc": "", "url": "https://github.com/MiniMax-AI/MiniMax-M4", "pushed": "2026-12-04T07:22:21Z", "interpreted": false}, {"name": "RX-003/g1-multiline-research", "stars": "958", "forks": "425", "lang": "Python", "rank": "10", "topics": [], "desc": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单", "url": "https://github.com/RX-003/g1-multiline-research", "pushed": "2026-12-04T09:36:43Z", "interpreted": false}];
+const REPOS = [{"name": "wrong-nebula/sculta", "stars": "12,965", "forks": "1,041", "lang": "Rust", "rank": "01", "topics": ["3d", "3mf", "ai-agents", "cad", "gltf"], "desc": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server", "url": "https://github.com/wrong-nebula/sculta", "pushed": "2026-12-08T04:20:53Z", "interpreted": false}, {"name": "larpcity/larp", "stars": "9,702", "forks": "1,703", "lang": "HLSL", "rank": "02", "topics": [], "desc": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.", "url": "https://github.com/larpcity/larp", "pushed": "2026-12-08T04:17:20Z", "interpreted": false}, {"name": "mxhm11cr/WSM", "stars": "5,177", "forks": "330", "lang": "C++", "rank": "03", "topics": [], "desc": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.", "url": "https://github.com/mxhm11cr/WSM", "pushed": "2026-12-06T18:15:46Z", "interpreted": true}, {"name": "HKUDS/Game-Anything", "stars": "2,676", "forks": "259", "lang": "JavaScript", "rank": "04", "topics": ["agentic-ai", "ai-agents", "browser-games", "edtech", "game-based-learning"], "desc": "Game-Anything: Play Games. Learn Anything", "url": "https://github.com/HKUDS/Game-Anything", "pushed": "2026-12-07T16:57:24Z", "interpreted": false}, {"name": "luka0x12/Lyra", "stars": "1,829", "forks": "215", "lang": "Python", "rank": "05", "topics": [], "desc": "A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a single RTX 3060 Ti. Includes the full pretraining, SFT, and inference pipeline.", "url": "https://github.com/luka0x12/Lyra", "pushed": "2026-12-03T20:44:32Z", "interpreted": false}, {"name": "MiniMax-AI/MFlashKV", "stars": "1,799", "forks": "145", "lang": "C++", "rank": "06", "topics": [], "desc": "", "url": "https://github.com/MiniMax-AI/MFlashKV", "pushed": "2026-12-06T15:36:13Z", "interpreted": false}, {"name": "xikhar/pixelcore", "stars": "1,558", "forks": "140", "lang": "JavaScript", "rank": "07", "topics": [], "desc": "An Agent Skill for making pixel art games and animations", "url": "https://github.com/xikhar/pixelcore", "pushed": "2026-12-05T21:00:14Z", "interpreted": false}, {"name": "google-deepmind/formal-papers", "stars": "1,302", "forks": "152", "lang": "Lean", "rank": "08", "topics": [], "desc": "Open collection of machine-checked mathematical and computer science formalizations in Lean 4", "url": "https://github.com/google-deepmind/formal-papers", "pushed": "2026-12-08T00:10:53Z", "interpreted": false}, {"name": "MiniMax-AI/MiniMax-M4", "stars": "1,196", "forks": "54", "lang": "通用", "rank": "09", "topics": [], "desc": "", "url": "https://github.com/MiniMax-AI/MiniMax-M4", "pushed": "2026-12-04T07:22:21Z", "interpreted": false}, {"name": "RX-003/g1-multiline-research", "stars": "1,111", "forks": "463", "lang": "Python", "rank": "10", "topics": [], "desc": "Google One 多商品订阅链路复现笔记：操作手册 + 踩坑清单", "url": "https://github.com/RX-003/g1-multiline-research", "pushed": "2026-12-07T13:19:51Z", "interpreted": false}];
 
 // ============================================================
 // 渲染页面
