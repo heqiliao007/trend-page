@@ -95,7 +95,7 @@
 
 <div class="header">
   <h1>GitHub Trending <span>实时解读</span></h1>
-  <p class="sub" id="dateLabel">2026-12-10</p>
+  <p class="sub" id="dateLabel">2026-12-12</p>
   <div class="header-meta">
     <span id="countLabel">10 个项目</span>
     <span>由 AI 逐仓库深度解读 · 自动定期更新</span>
@@ -113,14 +113,6 @@
 // 预置解读数据（由 update_trending.py 根据缓存生成）
 // ============================================================
 const INSIGHTS = {
-  "larpcity/larp": {
-    summary: `把 Xbox Series 游戏搬回 Windows 的兼容层，自带 DLSS/FSR 与模组加载`,
-    details: `做什么：一个基于 VIctory 改造的平台兼容层，让 Xbox Series 版游戏在 Windows 上原生跑起来——把主机的 D3D12/HLSL 那套管线接回 PC 的 DX12，外加 shader 替换、DLSS/FSR 缩放、手柄直连（DualSense 原生 USB/蓝牙）和 mods 加载器。仓库里没有任何游戏文件，得自备正版。
-
-解决什么问题：主机版先发、PC 版后补的游戏，想提前玩只有两条路——等移植，或者写模拟器重实现整台机器。这条路走的是第三条：游戏本来就是 DX12 的，缺的只是平台层那点胶水，那就把胶水补上，其余原样放行。
-
-亮点：1）Series S 和 Series X 各一套启动脚本，配置文件一次指定游戏目录；2）FULL 完整包和 15.7MB 的增量 UPDATE 包分开，换版本不用重下几十 G；3）利用 UMA 内存布局，内存和帧数比原版更宽裕，8GB 显存跑 5-10 分钟崩的老毛病有专门修复；4）除 GitHub 外还挂了 Radicle 点对点镜像——防的是哪天仓库忽然没了。`
-  },
   "HKUDS/Game-Anything": {
     summary: `港大出品：把你想学的任何东西做成能上手玩的游戏`,
     details: `做什么：一个「以玩代学」的开源项目。它把知识点翻成可交互的游戏规则——算法复杂度变成仓库调度（挑排序策略，直接体会 best case、worst case 和 n log n 差在哪），乐理的和弦功能变成街头乐队，法庭证据规则变成《反对！》。另一个方向是让 Agent 为一门课现做新游戏，做完丢进 GameHub 共享。
@@ -137,30 +129,6 @@ const INSIGHTS = {
 
 亮点：1）几乎每页都有 Ask Claude / Open in Claude Code 按钮，点开就是一条写好的 prompt，读书变成对话；2）链上量化另开一块：资金费率、基差、AMM、MEV、预测市场；3）数学部分挂在 hft.md 上用交互式 3D 讲，链接就放在需要它的那一段旁边，不用先去别处补课。`
   },
-  "MiniMax-AI/MFlashKV": {
-    summary: `让加速卡绕过 CPU 直接读写 NVMe 上的 KV Cache，4KiB 粒度`,
-    details: `做什么：MiniMax 开源的 KV Cache 访问层。加速器内核直接对 NVMe SSD 做 4KiB 块的读写——NVIDIA 路线是一个 GPU warp 通过 DOCA GPUNetIO 驱动 RoCEv2 RC 队列对，昇腾 950 AIV 路线是 AIV 驱动专用 UDMA 队列到本地 CPU 的 URMA 端点。每条 IoLink 独占一个 NVMe I/O 队列对，提交和收尾两个阶段挂在原生 stream 上。
-
-解决什么问题：长上下文推理把 KV Cache 撑爆显存，卸载到主机内存又卡在带宽和来回拷贝上。绕开 CPU 直连 SSD，等于把外存当显存的延伸来用——数据不经过主机内存，也不用为了搬一块东西让 CPU 掺一脚。
-
-亮点：1）一个内核模块（mflashkv_target.ko）接管指定的 NVMe 控制器，只重建内存里的队列，不动盘上数据，不格式化；2）CUDA 和昇腾后端共用同一套描述符数组、设备侧请求计数和状态布局，换硬件不用改应用；3）随仓库附论文 PDF，不是只有代码的空壳。`
-  },
-  "Covex-Code/covex-neuron": {
-    summary: `AWS Trainium 上的 vLLM 加速分支：只收实测快 5% 以上的改动`,
-    details: `做什么：vllm-neuron 的性能优化分支，跑在 AWS 的 Trainium 芯片上。规矩写在门口：任何改动必须在精度一致的前提下实测比原版快 5% 以上才进主干，其余一律沿用 stock 版本，绝不为「看起来有优化」而合并。
-
-解决什么问题：非 NVIDIA 的加速卡生态本来就薄，各家 fork 的性能调优散落一地，谁快谁慢没法横着比。这个项目相当于给 Trainium 上的 vLLM 立了个准入线，并且把基准摊开放在阳光下。
-
-亮点：1）基准可复现——16 卡 trn2.48xlarge、TP=64/DCP=8，按并发点 c1 到 c32 逐点跑一小时，记录 P90 tok/s/user；2）不吹牛，表里 Gain 栏一片「–」，多数并发点上和 baseline 打平，只在真赢的地方标数字；3）覆盖 GLM-5.3-Flash、Amazon Ergo AgentX 这类真实负载，而不是合成玩具任务。`
-  },
-  "xikhar/pixelcore": {
-    summary: `做像素美术的 Agent Skill：不拼精灵图，用光照引擎现算每一帧`,
-    details: `做什么：一个教 Agent 做像素美术的技能包——游戏、短片、无缝循环、静帧、海报、UI、动画角色都能接，输入可以是纯文字、照片、草图、油画，甚至你自己游戏的截图。附带一套零依赖的 WebGL2 引擎和无头工具（从参考图规划、截图、录制到成品校验）。
-
-解决什么问题：AI 生成像素画的老路是「学精灵图」——拼贴现成素材，光照和风格全靠猜，换个角度就露馅。pixelcore 换了思路：每一帧都由少量基本件当场搭出来——带深度和视差的分层平面、有形状/形体/材质的表面、主光补光投影接触阴影雾反射辉光这些光照算子、以及能作用在任意形状上的运动算子。光由引擎算，再从结果吸附到一个刻意选定的调色板。
-
-亮点：1）146 个纯 ES 模块，WebGL2 + Web Audio，无任何第三方依赖；2）成品可测量、可回归，不是「看着差不多就行」；3）npx skills add 一条命令装进 Claude Code 或其他 Agent。`
-  },
   "sai2fast/zword": {
     summary: `给 AI Agent 用的逆向引擎：万字级函数七秒反编译完，结论指回原始字节`,
     details: `做什么：一个 Rust 写的逆向工程引擎。它能读可执行文件、动态库、固件和 App 包——IPSOW、kernelcache、dyld shared cache、APK、IPA、磁盘镜像、主机包都能进。进去之后找全所有函数、顺着引用往下追、把机器码反编译成带类型的 C。两个二进制：命令行版 zword 和 MCP 服务器 zword-mcp（多个 Agent 可共用一个）。
@@ -176,21 +144,13 @@ const INSIGHTS = {
 解决什么问题：Windows 上的 Agent 慢，两个硬原因。一是每条命令新建进程要 150ms 以上——进程创建、Defender 扫描、shell 冷启动，一步不省，而且每条命令都要交一遍。二是命令早跑完了，后台子进程没关 stdout，Agent 收不到 EOF，只能干等到 25-60 秒超时。fastsh 对着这两刀切：进程常驻，残留句柄 150ms 后强制关闭，输出立刻回给模型。
 
 亮点：1）59 个内置命令（rg、fd、awk、jq、sed、diff、outline、slice…）在进程内直接执行，配一个实时失效的 64MB 内存缓存，一个子进程都不起；2）支持一次批量提交 10-15 条独立命令并发跑；3）单 exe、无运行时依赖，Windows 10/11 开箱可用，CI 和容器里也能照跑。`
-  },
-  "atomsprout/vphone-windows": {
-    summary: `在 x86-64 Windows 上把一整台 iOS 27 虚拟机塞进一个窗口`,
-    details: `做什么：vphone-linux 那套栈的 Windows 原生移植。QEMU 的 TCG JIT 把 arm64 翻译成 x86-64，apple-gfx 设备经 reims-vgpu、metal2vulkan 落到 Windows 的 Vulkan 驱动上——手机里的 Metal 调用最后真跑在你的独立显卡上。窗口是 SDL3 开的，触摸和键盘走 USB，配一个启动器和几支 QMP 辅助脚本。
-
-解决什么问题：想在 Windows 上正经用 iOS 应用，过去要么在全屏虚拟机里点得别扭，要么干脆没有图形加速，只能算「能开机」。这里把一台虚拟 iPhone 做成桌面上的普通窗口，运行时完全不进 WSL，也不在 Linux VM 里套娃。
-
-亮点：1）全链路原生 Windows——CPU 翻译、GPU 转译、窗口和输入都在宿主上；2）混合架构 CPU 上自动把线程放到 P-core；3）作者诚实得少见：0.5.7，只在一台机器（Win11、i5 级 16 线程、32GB、RTX 4080 S）上验证过，不快，测了几小时，镜像还得自己在 WSL2 里做。`
   }
 };
 
 // ============================================================
 // 仓库数据
 // ============================================================
-const REPOS = [{"name": "larpcity/larp", "stars": "14,402", "forks": "2,309", "lang": "HLSL", "rank": "01", "topics": [], "desc": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.", "url": "https://github.com/larpcity/larp", "pushed": "2026-12-10T03:18:55Z", "interpreted": true}, {"name": "HKUDS/Game-Anything", "stars": "4,986", "forks": "465", "lang": "JavaScript", "rank": "02", "topics": ["agentic-ai", "ai-agents", "browser-games", "edtech", "game-based-learning"], "desc": "Game-Anything: Play Games. Learn Anything", "url": "https://github.com/HKUDS/Game-Anything", "pushed": "2026-12-10T03:56:39Z", "interpreted": true}, {"name": "RitOnchain/awesome-claude-trading", "stars": "3,829", "forks": "562", "lang": "Python", "rank": "03", "topics": ["algorithmic-trading", "claude"], "desc": "Curated list of awesome Claude trading resources.", "url": "https://github.com/RitOnchain/awesome-claude-trading", "pushed": "2026-12-09T10:21:23Z", "interpreted": true}, {"name": "MiniMax-AI/MFlashKV", "stars": "2,682", "forks": "264", "lang": "C++", "rank": "04", "topics": [], "desc": "", "url": "https://github.com/MiniMax-AI/MFlashKV", "pushed": "2026-12-09T20:12:35Z", "interpreted": true}, {"name": "Covex-Code/covex-neuron", "stars": "2,426", "forks": "1,221", "lang": "Python", "rank": "05", "topics": [], "desc": "", "url": "https://github.com/Covex-Code/covex-neuron", "pushed": "2026-12-09T10:44:07Z", "interpreted": true}, {"name": "xikhar/pixelcore", "stars": "2,287", "forks": "195", "lang": "JavaScript", "rank": "06", "topics": [], "desc": "An Agent Skill for making pixel art games and animations", "url": "https://github.com/xikhar/pixelcore", "pushed": "2026-12-05T21:00:14Z", "interpreted": true}, {"name": "tiann/iDroid", "stars": "1,920", "forks": "354", "lang": "C++", "rank": "07", "topics": [], "desc": "", "url": "https://github.com/tiann/iDroid", "pushed": "2026-12-10T03:20:44Z", "interpreted": false}, {"name": "sai2fast/zword", "stars": "1,904", "forks": "227", "lang": "Rust", "rank": "08", "topics": [], "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.", "url": "https://github.com/sai2fast/zword", "pushed": "2026-12-09T13:52:53Z", "interpreted": true}, {"name": "QwinkleTee/fastsh", "stars": "1,684", "forks": "101", "lang": "Rust", "rank": "09", "topics": [], "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe", "url": "https://github.com/QwinkleTee/fastsh", "pushed": "2026-12-09T20:18:36Z", "interpreted": true}, {"name": "atomsprout/vphone-windows", "stars": "1,598", "forks": "165", "lang": "Swift", "rank": "10", "topics": ["arm64", "emulator", "ios", "iphone", "metal"], "desc": "Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-rendered through Vulkan.", "url": "https://github.com/atomsprout/vphone-windows", "pushed": "2026-12-10T02:39:08Z", "interpreted": true}];
+const REPOS = [{"name": "tiann/iDroid", "stars": "7,333", "forks": "789", "lang": "C++", "rank": "01", "topics": ["android", "ios", "virtual-machine"], "desc": "Open an app. You're in iOS.", "url": "https://github.com/tiann/iDroid", "pushed": "2026-12-11T14:28:56Z", "interpreted": false}, {"name": "HKUDS/Game-Anything", "stars": "6,149", "forks": "572", "lang": "JavaScript", "rank": "02", "topics": ["agentic-ai", "ai-agents", "browser-games", "edtech", "game-based-learning"], "desc": "Game-Anything: Play Games. Learn Anything", "url": "https://github.com/HKUDS/Game-Anything", "pushed": "2026-12-11T15:59:35Z", "interpreted": true}, {"name": "RitOnchain/awesome-claude-trading", "stars": "4,316", "forks": "640", "lang": "Python", "rank": "03", "topics": ["algorithmic-trading", "claude"], "desc": "Curated list of awesome Claude trading resources.", "url": "https://github.com/RitOnchain/awesome-claude-trading", "pushed": "2026-12-09T10:21:23Z", "interpreted": true}, {"name": "51bodila/all-uncensored-ai", "stars": "4,024", "forks": "392", "lang": "Python", "rank": "04", "topics": ["abliterated", "cli", "gguf", "llm", "local-ai"], "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.", "url": "https://github.com/51bodila/all-uncensored-ai", "pushed": "2026-12-10T23:26:39Z", "interpreted": false}, {"name": "51bodila/quant-trading-math", "stars": "3,291", "forks": "743", "lang": "Python", "rank": "05", "topics": ["algorithmic-trading", "black-scholes", "python", "quant", "quant-interview"], "desc": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.", "url": "https://github.com/51bodila/quant-trading-math", "pushed": "2026-12-10T17:31:23Z", "interpreted": false}, {"name": "skuza-oss/vodka", "stars": "2,802", "forks": "236", "lang": "HLSL", "rank": "06", "topics": [], "desc": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9", "url": "https://github.com/skuza-oss/vodka", "pushed": "2026-12-11T05:06:41Z", "interpreted": false}, {"name": "Misakago/langcore-live2d-studio", "stars": "2,494", "forks": "265", "lang": "TypeScript", "rank": "07", "topics": ["2d-animation", "agent-skills", "ai-agent", "anime", "arkit"], "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Skill)", "url": "https://github.com/Misakago/langcore-live2d-studio", "pushed": "2026-12-11T09:28:44Z", "interpreted": false}, {"name": "sai2fast/zword", "stars": "2,461", "forks": "291", "lang": "Rust", "rank": "08", "topics": [], "desc": "The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; every answer is backed by the original bytes.", "url": "https://github.com/sai2fast/zword", "pushed": "2026-12-10T19:39:23Z", "interpreted": true}, {"name": "QwenLM/Qwen-SVG", "stars": "2,408", "forks": "82", "lang": "通用", "rank": "09", "topics": [], "desc": "", "url": "https://github.com/QwenLM/Qwen-SVG", "pushed": "2026-12-11T06:28:27Z", "interpreted": false}, {"name": "QwinkleTee/fastsh", "stars": "1,962", "forks": "122", "lang": "Rust", "rank": "10", "topics": [], "desc": "Fast native Windows 10/11 command runner, smart web distiller, and MCP server in a standalone Rust .exe", "url": "https://github.com/QwinkleTee/fastsh", "pushed": "2026-12-10T22:21:22Z", "interpreted": true}];
 
 // ============================================================
 // 渲染页面
