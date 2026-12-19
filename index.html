@@ -95,7 +95,7 @@
 
 <div class="header">
   <h1>GitHub Trending <span>实时解读</span></h1>
-  <p class="sub" id="dateLabel">2026-12-17</p>
+  <p class="sub" id="dateLabel">2026-12-19</p>
   <div class="header-meta">
     <span id="countLabel">10 个项目</span>
     <span>由 AI 逐仓库深度解读 · 自动定期更新</span>
@@ -128,69 +128,13 @@ const INSIGHTS = {
 它解决的是「桌面自动化被闭源产品垄断」的问题。README 里直接把它对标 OpenAI Skydive，并列出差异。模型可以走 ChatGPT（通过 Codex）、Gemini Live 流式看屏幕，也可以完全离线，用 Ollama 加 Whisper 在本地跑。界面支持 74 种语言。
 
 演示挺有意思：作者在挑一台粉色相机时问「能帮我调出评测吗」，Opensky 打开唯一的那篇评测，然后指出它评的是白色款。项目 MIT 许可，版本 0.7.0，带 CI 和 SHA-256 校验。`
-  },
-  "ACE-Music/ACE-Music-V1-Flash": {
-    summary: `专为本地推理训练的开放权重音乐生成模型，基于 Qwen3.5 2B 改成循环 Transformer，整首歌流式生成比播放还快。`,
-    details: `ACE Music v1 Flash 是 ACE Music v1 的本地推理版本。整体思路是「Loop Is All You Need」——把 Qwen3.5 2B 改造成一个循环 Transformer（looped transformer），在重复迭代中换取质量，参数量不变而表现提升。
-
-它解决的是「AI 写歌要么上云、要么慢得没法用」。Flash 能在自己的机器上流式生成整首歌，速度比歌本身播放还快；按作者说法，在 WildSongBench、ASB 这些基准上是开放权重模型里音质和提示词遵循度的第一名，母版 ACE Music v1 则在 Artificial Analysis 的 vocals 榜上排第一。
-
-代码、模型权重挂在 Hugging Face 和 ModelScope 上，也有在线 Space 可以直接试。README 附了实验数据、架构说明和多语言文档（简体中文、日语、韩语）。`
-  },
-  "anomalyco/blood": {
-    summary: `没有 unsafe 的系统编程语言：类型化副作用、所有权语义、自举编译器，还附了五个已经能用的 CLI 工具。`,
-    details: `Blood 是一门系统编程语言，口号是「zero unsafe」——编译器、标准库和它自己的命令行工具全部用安全的 Blood 写成，一个 unsafe 块都没有。它带类型化副作用与能力声明（函数要标 \`needs Fs/Net/Tasks\` 和 \`fails\` 的错误类型），还有值的语义和词法作用域的所有权模型，无 GC，内存占用可预测。
-
-它解决的是「想要 Rust 级的内存安全，却不想跟借用检查器和 unsafe 搏斗」这个老问题。编译器的设计也有意思：以定义寻址的增量编译器，整份程序按定义存在一个 store 里，改一个函数，类型检查、所有权验证和相关测试都在毫秒级重跑。
-
-编译器源码还没放出（作者说下周开源），但五个用纯 Blood 写的 CLI 已经上线：bgrep（ripgrep 替代）、bfd（fd 替代）、bdu、bjq（比 jaq 快 7 倍多）、bawk（比最快的对手快 3 倍），Homebrew 一条命令装齐。`
-  },
-  "petergpt/cpp-3d-styles": {
-    summary: `630 个 C++ 纯代码 3D 短片风格集，每个都是六秒片 + 配方 + 源码，给编码 Agent 当风格素材库。`,
-    details: `你给编码 Agent 一个风格参考，它就能用 C++ 把一场戏从建模、打光、动画到逐帧渲染全写出来。这个仓库把它做成了一个可浏览的风格库：630 种风格，每种配一段六秒短片、一份描述「这个质感怎么来的」的配方，以及画出它的 C++ 源码。
-
-它解决的是「文本提示词描述不出视觉风格」的问题。比起说「赛博朋克、雨夜、霓虹」，看一段六秒的片子然后照着改代码，对模型来说准确得多。因为场景本身就是代码，你可以只调整其中一个动作的时间点，镜头里其他东西纹丝不动。
-
-仓库里还有 15 部长片。比如《Night Shift》由 13 支短片组成，全长 23 分 44 秒；《Twelve Steps from the Sea》跟一位九十岁回到香港的老人走过二十个镜头。想看片子可以直接下 MP4，想学技术可以点到某个镜头看它的 C++。`
-  },
-  "lostfnm/hotd0g": {
-    summary: `iOS 15.0–27.3 的沙箱逃逸 0-day：串起 VoiceShortcuts 的一个 XPC 方法，读写 mobile 容器数据目录。`,
-    details: `Hotd0g 是一个 iOS 15.0 到 27.3（RC）的沙箱逃逸，作者写这份文档时它还是个 0-day。利用链的可读写范围是 \`/private/var/mobile/Containers\`、\`/private/var/mobile/Media\`、\`/private/var/mobile/Library\`（钥匙串、TCC、实时健康数据除外）。
-
-切入点是个有意思的组件：\`siriactionsd\`，它负责调度「快捷指令」的创建与同步，以 mobile 身份运行，却带了一堆沙箱例外，还暴露了 \`com.apple.siri.VoiceShortcuts.xpc\` 的 mach 服务，导出的接口有七十来个方法。作者在里面找到了能解析 NSURL bookmarks 的路径——bookmark 里带着 FileProvider 标识（\`fp:/<hmac>/<provider>/<domain>/<item>\`），只要能把 \`<item>\` 换成想读的文件，就能拿到对应的沙箱扩展。
-
-再配合 \`PhotosFileProvider\` 的另一个 bug，影响被放大成上面那三个根目录的任意读写。这是一份完整的漏洞研究笔记，从背景、原语到组合过程都写了下来，值得当作 iOS 沙箱逃逸的教材读。`
-  },
-  "huami1314/Facet": {
-    summary: `iOS 16–27.3 的系统定制工具：改钱包卡面、应用图标、状态栏、角标，还有相机增强和系统开关。`,
-    details: `Facet 是一个 SwiftUI 写的 iOS 定制工具，版本 0.1.10，覆盖 iOS 16.0 到 27.3 RC。功能分七块：钱包卡面（浏览卡包、拖拽缩放裁剪 1536×969、自动备份与历史记录一键还原）、自定义应用图标（方格拖拽裁剪，原地隐藏原应用）、应用角标（任意数字或文字，可一键清空）、状态栏（双卡运营商名、5G/5GA/卫星等网络类型、信号格、时钟文本、电池百分比、隐藏 VPN/定位/静音等图标）、相机开关（实时直方图、长焦画中画、快门与白平衡指示、前后双录）、系统调整（系统时间显示秒、构建版本号、冻结时钟秒针、Metal 性能 HUD）。
-
-它解决的是「iOS 什么都不能改」这个长期怨念——不改系统文件，靠运行时挂钩把界面元素一个个换掉，而且每项都能一键还原。
-
-GPLv3，有中英文 README。注意这类工具通常依赖未公开接口，系统版本一升级就可能失效，作者把支持的版本区间的写得很明确。`
-  },
-  "51bodila/awesome-chatgpt-trading": {
-    summary: `量化交易学习路线 + AI 交易代理两用仓库：44 个策略、13 个可跑回测、100 条 ChatGPT 提示词。`,
-    details: `这个仓库把两条路放在一起：A 路是从零学量化交易，有学习地图、30 天计划、44 个策略、13 个可以直接跑的回测代码；B 路是直接上手用，让一队交易 Agent 干活，把 GPT-6.3 Astra 当大脑，配 ChatGPT 和 Codex 用。
-
-它解决的是「想学量化没路径、想用 AI 交易没框架」的问题。内容切得很细：策略库、代码、提示词、AI 对冲基金、回测方法论、链上数据、面试准备，各占一个目录，README 底部有导航。
-
-写着 100 条 ChatGPT 提示词和一把学习资料，还有指向 hft.md 的「学数学」入口。作者在 X 上更新（@51bodila），MIT + CC BY 4.0 双许可。实战归实战，真放钱之前回测和风控得自己过一遍——这类仓库的提示词和策略，本来就是拿来当学习材料而不是投资建议的。`
-  },
-  "ShintoKosei/Opusetta": {
-    summary: `Android 的 LSPosed 环境伪装模块：造一套假电信、时区、语言、GPS、机型和 Wi-Fi 给 Claude 等客户端看。`,
-    details: `Opusetta 是基于 \`libxposed\` API 102 的 Android 设备环境守卫模块，主要面向那些对地区和环境信号敏感的客户端（比如 Claude）。它把八组信号拆成独立开关，还支持按应用单独覆写：电信/SIM 与运营商基线、时区、语言与 Configuration（两者解耦，内置 Google/Gemini 语言兼容豁免）、GPS 与 GMS 融合定位（定时随机微漂移，同时隐藏「模拟定位」这个破绽）、机型与硬件特征（\`Build.*\`）、确定性的 ANDROID_ID、Wi-Fi 能力与附近热点合成、网络链路净化（非计费网络、代理/VPN 痕迹）。
-
-它解决的是「服务靠地区和环境指纹判定你能不能访问」的问题。做得最狠的是冷启动断网熔断：目标应用冷启动最早阶段就要核验系统基线、受限地区规则和代理状态，一旦发现高风险泄露直接拦截，不让真实环境漏出去。
-
-工程上也有讲究：配置通过无锁内存快照在目标进程内实时生效，不阻塞主线程；主页能识别 LSPosed 还是 Vector 框架并自动管理作用域；内置四源（高德/百度/谷歌/OSM）地图选点，还能导出 Clash/Sing-box/v2rayNG 的域名路由规则。项目是 open-core：UI 层 GPL-3.0 开源，运行时核心闭源。`
   }
 };
 
 // ============================================================
 // 仓库数据
 // ============================================================
-const REPOS = [{"name": "walidboulanouar/freefall", "stars": "19,925", "forks": "3,578", "lang": "Python", "rank": "01", "topics": ["ai-agent", "claude", "computer-use", "desktop-agent", "gemini"], "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.", "url": "https://github.com/walidboulanouar/freefall", "pushed": "2026-12-16T21:40:52Z", "interpreted": true}, {"name": "saadkamal/opensky", "stars": "3,300", "forks": "473", "lang": "JavaScript", "rank": "02", "topics": ["ai-agent", "chatgpt", "codex", "computer-use", "desktop-agent"], "desc": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.", "url": "https://github.com/saadkamal/opensky", "pushed": "2026-12-17T03:14:18Z", "interpreted": true}, {"name": "ACE-Music/ACE-Music-V1-Flash", "stars": "3,143", "forks": "246", "lang": "Python", "rank": "03", "topics": ["llama-cpp", "local-ai", "looped-transformer", "mlx", "music-generation"], "desc": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.", "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash", "pushed": "2026-12-16T09:16:13Z", "interpreted": true}, {"name": "anomalyco/blood", "stars": "2,279", "forks": "31", "lang": "通用", "rank": "04", "topics": ["algebraic-effects", "blood", "cli", "compiler", "programming-language"], "desc": "A safe systems programming language with zero unsafe, typed effects, value semantics, and a self-hosting compiler.", "url": "https://github.com/anomalyco/blood", "pushed": "2026-12-13T22:36:04Z", "interpreted": true}, {"name": "petergpt/cpp-3d-styles", "stars": "2,122", "forks": "275", "lang": "C++", "rank": "05", "topics": [], "desc": "Explore 630 animation styles and 15 longer films. Find a look, study a shot and adapt the C++ to a new scene.", "url": "https://github.com/petergpt/cpp-3d-styles", "pushed": "2026-12-12T23:04:18Z", "interpreted": true}, {"name": "lostfnm/hotd0g", "stars": "2,088", "forks": "386", "lang": "Objective-C", "rank": "06", "topics": [], "desc": "", "url": "https://github.com/lostfnm/hotd0g", "pushed": "2026-12-11T23:09:26Z", "interpreted": true}, {"name": "lymvista/DeskDive", "stars": "1,335", "forks": "145", "lang": "Rust", "rank": "07", "topics": ["codex", "computer-use", "computer-use-agent", "deepseek", "desktop-agent"], "desc": "Open-source 16 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.", "url": "https://github.com/lymvista/DeskDive", "pushed": "2026-12-17T02:41:24Z", "interpreted": false}, {"name": "huami1314/Facet", "stars": "1,175", "forks": "81", "lang": "Swift", "rank": "08", "topics": [], "desc": "iOS Wallet card face, status bar & system customization utility (iOS 16.0–27.3 RC)", "url": "https://github.com/huami1314/Facet", "pushed": "2026-12-16T08:41:36Z", "interpreted": true}, {"name": "51bodila/awesome-chatgpt-trading", "stars": "1,153", "forks": "138", "lang": "Python", "rank": "09", "topics": ["ai-trading", "algorithmic-trading", "alpaca", "backtesting", "chatgpt"], "desc": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3 Astra as the brain. Backtests, a bull vs bear committee, paper and live trading on Alpaca. Works with ChatGPT and Codex.", "url": "https://github.com/51bodila/awesome-chatgpt-trading", "pushed": "2026-12-14T19:25:22Z", "interpreted": true}, {"name": "ShintoKosei/Opusetta", "stars": "1,035", "forks": "92", "lang": "Kotlin", "rank": "10", "topics": ["android", "claude", "jetpack-compose", "kotlin", "libxposed"], "desc": "LSPosed (API 102) Device Region & Environment Guard Module for Android", "url": "https://github.com/ShintoKosei/Opusetta", "pushed": "2026-12-17T04:07:16Z", "interpreted": true}];
+const REPOS = [{"name": "walidboulanouar/freefall", "stars": "31,108", "forks": "5,396", "lang": "Python", "rank": "01", "topics": ["ai-agent", "claude", "computer-use", "desktop-agent", "gemini"], "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.", "url": "https://github.com/walidboulanouar/freefall", "pushed": "2026-12-18T07:10:27Z", "interpreted": true}, {"name": "anthropics/rattle", "stars": "10,888", "forks": "579", "lang": "Rust", "rank": "02", "topics": [], "desc": "", "url": "https://github.com/anthropics/rattle", "pushed": "2026-12-17T18:59:46Z", "interpreted": false}, {"name": "saadkamal/opensky", "stars": "5,759", "forks": "806", "lang": "JavaScript", "rank": "03", "topics": ["ai-agent", "chatgpt", "codex", "computer-use", "desktop-agent"], "desc": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.", "url": "https://github.com/saadkamal/opensky", "pushed": "2026-12-18T13:35:21Z", "interpreted": true}, {"name": "lymvista/DeskDive", "stars": "3,439", "forks": "383", "lang": "Rust", "rank": "04", "topics": ["codex", "computer-use", "computer-use-agent", "deepseek", "desktop-agent"], "desc": "Open-source ~17 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.", "url": "https://github.com/lymvista/DeskDive", "pushed": "2026-12-19T00:10:10Z", "interpreted": false}, {"name": "jonathanmuller/NoModem", "stars": "2,783", "forks": "256", "lang": "C", "rank": "05", "topics": [], "desc": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.", "url": "https://github.com/jonathanmuller/NoModem", "pushed": "2026-12-17T09:39:45Z", "interpreted": false}, {"name": "azakhary/humanoit", "stars": "2,462", "forks": "360", "lang": "JavaScript", "rank": "06", "topics": [], "desc": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.", "url": "https://github.com/azakhary/humanoit", "pushed": "2026-12-18T23:24:22Z", "interpreted": false}, {"name": "SirilLM/siri-llm", "stars": "2,073", "forks": "260", "lang": "JavaScript", "rank": "07", "topics": [], "desc": "Siri 大模型：把 Siri 的通用问答和画图改成你自己的大模型", "url": "https://github.com/SirilLM/siri-llm", "pushed": "2026-12-18T05:50:39Z", "interpreted": false}, {"name": "nexu-io/opentv", "stars": "1,494", "forks": "310", "lang": "TypeScript", "rank": "08", "topics": ["agent-skills", "ai-agents", "ai-video", "claude-code", "codex"], "desc": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok.", "url": "https://github.com/nexu-io/opentv", "pushed": "2026-12-19T04:21:09Z", "interpreted": false}, {"name": "cayden970207/nb3-pixel-character-craft", "stars": "1,199", "forks": "141", "lang": "Python", "rank": "09", "topics": ["agent-skill", "cc0", "gamedev", "godot", "indie-game"], "desc": "Open-source Nano Banana 3 Agent Skill for true-pixel 2D game character sprites: 12 studio Style Starters + 100% CC0 2-Bone IK 8-dir Isometric & 4-dir Top-Down mannequins + lossless grid extractor & auto-mirror sheet assembler.", "url": "https://github.com/cayden970207/nb3-pixel-character-craft", "pushed": "2026-12-18T11:12:10Z", "interpreted": false}, {"name": "51bodila/101-percent-of-astra-6.3", "stars": "1,053", "forks": "39", "lang": "PowerShell", "rank": "10", "topics": [], "desc": "unlock 101% of GPT-6.3 Astra, set up the way OpenAI's engineers recommend. full AGENTS.md, one install", "url": "https://github.com/51bodila/101-percent-of-astra-6.3", "pushed": "2026-12-18T17:55:35Z", "interpreted": false}];
 
 // ============================================================
 // 渲染页面
